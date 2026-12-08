@@ -16,8 +16,8 @@ jobs:
       - name: Unpack sprite frames
         run: |
           if [ -f sprites.zip ]; then
-            python3 -m zipfile -e sprites.zip .
-          fi
+              python3 -m zipfile -e sprites.zip .
+          ls sprites/bahay/idle/
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
