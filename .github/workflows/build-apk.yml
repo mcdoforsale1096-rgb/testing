@@ -15,7 +15,40 @@ jobs:
 
       - name: Unpack sprite frames
         run: |
-          python3 -m zipfile -e sprites.zip .
+          set -e
+          ls -la sprites.zip
+          python3 - <<'PY'
+          import zipfile, pathlib, shutil, sys
+          zp = pathlib.Path('sprites.zip')
+          print('zip bytes:', zp.stat().st_size)
+          z = zipfile.ZipFile(zp)
+          print('first entries:', z.namelist()[:15])
+          root = pathlib.Path('unpacked_tmp')
+          for info in z.infolist():
+              name = info.filename.replace('\\', '/')
+              parts = name.split('/')
+              if parts and parts[0].endswith(':'):
+                  name = '/'.join(parts[1:])
+              if not name or name.startswith('/') or name.startswith('../'):
+                  continue
+              target = root / name
+              if name.endswith('/'):
+                  target.mkdir(parents=True, exist_ok=True)
+              else:
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(info) as src, open(target, 'wb') as out:
+                      out.write(src.read())
+          bahay = next((p for p in root.rglob('bahay') if p.is_dir()), None)
+          print('bahay dir:', bahay)
+          if bahay is None:
+              print('ERROR: no bahay folder anywhere in zip')
+              sys.exit(1)
+          sprite_root = bahay.parent
+          print('sprite root:', sprite_root)
+          shutil.rmtree('sprites', ignore_errors=True)
+          shutil.copytree(sprite_root, 'sprites')
+          print('idle frames:', sorted(p.name for p in pathlib.Path('sprites/bahay/idle').glob('*')))
+          PY
           ls sprites/bahay/idle/
 
       - name: Setup Node.js
