@@ -34,11 +34,18 @@ function renderTitleScreen() {
 
       <button class="primary title-play-btn" id="btn-title-play">${escapeHtml(I18n.t("btnPlay"))}</button>
 
+      <div class="title-actions-row">
+        <button class="ghost title-action-btn" id="btn-title-settings">⚙️ ${escapeHtml(I18n.t("settingsTitle"))}</button>
+        <button class="ghost title-action-btn" id="btn-title-credits">🎬 ${escapeHtml(I18n.t("titleCreditsBtn"))}</button>
+        <button class="ghost title-action-btn" id="btn-title-quit">🚪 ${escapeHtml(I18n.t("titleQuitBtn"))}</button>
+      </div>
+
       <div class="title-lang-row">
         <span class="muted small">${escapeHtml(I18n.t("titleLangHint"))}</span>
         <button class="title-lang-btn ${lang === "en" ? "primary" : "ghost"}" id="title-lang-en">English</button>
         <button class="title-lang-btn ${lang === "tl" ? "primary" : "ghost"}" id="title-lang-tl">Tagalog</button>
       </div>
+      <div class="muted small title-version">v0.5.0</div>
     </div>
   `;
 
@@ -63,6 +70,24 @@ function renderTitleScreen() {
     Sfx.play("click");
     toggleLanguage("tl");
   };
+
+  $("#btn-title-settings").onclick = () => {
+    Sfx.unlock();
+    Sfx.play("click");
+    showSettings();
+  };
+
+  $("#btn-title-credits").onclick = () => {
+    Sfx.unlock();
+    Sfx.play("click");
+    showCredits();
+  };
+
+  $("#btn-title-quit").onclick = () => {
+    Sfx.unlock();
+    Sfx.play("click");
+    confirmQuitGame();
+  };
 }
 
 /* ---------- Init ---------- */
@@ -76,6 +101,7 @@ function init() {
   Sfx.setMusicVolume(game.musicVolume != null ? game.musicVolume : 0.5);
   Sfx.setSfxVolume(game.sfxVolume != null ? game.sfxVolume : 0.85);
   dailyBonusPending = isDailyBonusAvailable();
+  showLegalGate();
   ensureArenaOpponent();
   renderTitleScreen();
   renderHud();

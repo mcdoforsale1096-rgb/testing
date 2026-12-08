@@ -17,11 +17,8 @@ function hideModal() {
 
 const LEGAL_LAST_UPDATED = "December 9, 2026";
 
-function showLegal(kind) {
-  const isEula = kind === "eula";
-  const title = isEula ? "End User License Agreement (EULA)" : "Terms & Conditions";
-  const body = isEula
-    ? `
+function legalEulaBody() {
+  return `
       <p><strong>Last updated:</strong> ${LEGAL_LAST_UPDATED}</p>
       <p><strong>Gagamba: Tingting Clash</strong> ("the Game") is a personal project. By downloading or playing it, you agree to these terms.</p>
       <ul>
@@ -31,8 +28,11 @@ function showLegal(kind) {
         <li><strong>No warranty.</strong> The Game is provided "as is," with no guarantees. The creator(s) aren't liable for loss or damage from using it, to the fullest extent allowed by law.</li>
       </ul>
       <p class="muted small">Simple in-game terms for a personal project — not legal advice.</p>
-    `
-    : `
+    `;
+}
+
+function legalTermsBody() {
+  return `
       <p><strong>Last updated:</strong> ${LEGAL_LAST_UPDATED}</p>
       <p>These are the house rules for <strong>Gagamba: Tingting Clash</strong>. By playing, you agree to them.</p>
       <ul>
@@ -46,6 +46,12 @@ function showLegal(kind) {
       </ul>
       <p class="muted small">If these terms don't work for you, please stop playing.</p>
     `;
+}
+
+function showLegal(kind) {
+  const isEula = kind === "eula";
+  const title = isEula ? "End User License Agreement (EULA)" : "Terms & Conditions";
+  const body = isEula ? legalEulaBody() : legalTermsBody();
 
   showModal(`
     <h2>${title}</h2>
@@ -68,6 +74,146 @@ function showLegal(kind) {
     Sfx.play("click");
     hideModal();
   };
+}
+
+/* ---------- App exit + credits ---------- */
+function exitGame(onFail) {
+  let exited = false;
+  try {
+    const appPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (appPlugin && appPlugin.exitApp) {
+      const exiting = appPlugin.exitApp();
+      if (exiting && exiting.catch) {
+        exiting.catch(() => {});
+      }
+      exited = true;
+    }
+  } catch (error) {
+    // Fall through to window.close() / onFail.
+  }
+  if (!exited && typeof window.close === "function") {
+    try {
+      window.close();
+    } catch (error) {
+      // Ignore; onFail shows the fallback message.
+    }
+  }
+  window.setTimeout(() => {
+    if (onFail) {
+      onFail();
+    }
+  }, 500);
+}
+
+function confirmQuitGame() {
+  showModal(`
+    <h2>${escapeHtml(I18n.t("quitConfirmTitle"))}</h2>
+    <p>${escapeHtml(I18n.t("quitConfirmBody"))}</p>
+    <div class="modal-actions">
+      <button class="danger" id="quit-confirm">${escapeHtml(I18n.t("btnQuit"))}</button>
+      <button class="ghost" id="quit-cancel">${escapeHtml(I18n.t("btnReturn"))}</button>
+    </div>
+  `);
+
+  $("#quit-confirm").onclick = () => {
+    Sfx.play("click");
+    exitGame(() => {
+      showModal(`
+        <p>${escapeHtml(I18n.t("quitFallbackBody"))}</p>
+        <div class="modal-actions">
+          <button class="primary" id="quit-fallback-close">${escapeHtml(I18n.t("btnGotIt"))}</button>
+        </div>
+      `);
+      $("#quit-fallback-close").onclick = () => {
+        hideModal();
+      };
+    });
+  };
+
+  $("#quit-cancel").onclick = () => {
+    Sfx.play("click");
+    hideModal();
+  };
+}
+
+function showCredits() {
+  const row = (labelKey, name) =>
+    `<div class="credits-row"><span>${escapeHtml(I18n.t(labelKey))}</span><strong>${escapeHtml(name)}</strong></div>`;
+
+  showModal(`
+    <h2>🎬 ${escapeHtml(I18n.t("titleCreditsBtn"))}</h2>
+    ${row("creditsGraphic", "Church Mallorca")}
+    ${row("creditsAudio", "Jeremie Ahunin")}
+    ${row("creditsBeta", "Don Diglasan")}
+    ${row("creditsVisual", "Edward Malliari")}
+    <p class="muted small credits-thanks">${escapeHtml(I18n.t("creditsThanks"))}</p>
+    <div class="modal-actions">
+      <button class="primary" id="credits-close">${escapeHtml(I18n.t("btnGotIt"))}</button>
+    </div>
+  `);
+
+  $("#credits-close").onclick = () => {
+    Sfx.play("click");
+    hideModal();
+  };
+}
+
+/* ---------- First-launch legal gate (Agree / Disagree) ---------- */
+const LEGAL_VERSION = LEGAL_LAST_UPDATED;
+
+function legalAccepted() {
+  return game.legalAcceptedVersion === LEGAL_VERSION;
+}
+
+function showLegalGate() {
+  const gate = $("#legal-gate");
+  if (!gate || legalAccepted()) {
+    return;
+  }
+  gate.innerHTML = `
+    <div class="modal-card legal-gate-card">
+      <h2>${escapeHtml(I18n.t("legalGateTitle"))}</h2>
+      <div class="legal-body">
+        <h3>End User License Agreement (EULA)</h3>
+        ${legalEulaBody()}
+        <h3>Terms &amp; Conditions</h3>
+        ${legalTermsBody()}
+      </div>
+      <div class="modal-actions">
+        <button class="primary" id="legal-agree">${escapeHtml(I18n.t("legalAgree"))}</button>
+        <button class="danger" id="legal-disagree">${escapeHtml(I18n.t("legalDisagree"))}</button>
+      </div>
+    </div>
+  `;
+  gate.hidden = false;
+
+  $("#legal-agree").onclick = () => {
+    game.legalAcceptedVersion = LEGAL_VERSION;
+    saveGame();
+    Sfx.unlock();
+    Sfx.play("click");
+    gate.hidden = true;
+    gate.innerHTML = "";
+  };
+
+  $("#legal-disagree").onclick = () => {
+    showLegalBlocked();
+  };
+}
+
+function showLegalBlocked() {
+  const gate = $("#legal-gate");
+  if (!gate) {
+    return;
+  }
+  gate.innerHTML = `
+    <div class="modal-card legal-gate-card">
+      <h2>${escapeHtml(I18n.t("legalBlockedTitle"))}</h2>
+      <p>${escapeHtml(I18n.t("legalBlockedBody"))}</p>
+    </div>
+  `;
+  gate.hidden = false;
+  window.setTimeout(() => exitGame(null), 600);
 }
 
 function showHowToPlay(fromBattle) {
@@ -426,6 +572,7 @@ function showDailyBonus() {
       return;
     }
     game.barya += DAILY_BONUS_AMOUNT;
+    game.gems += 5;
     game.lastDailyClaim = todayKey();
     saveGame();
     dailyBonusPending = false;
@@ -489,6 +636,7 @@ function confirmResetSave(fromBattle) {
     renderHud();
     renderNav();
     renderView();
+    renderTitleScreen();
     refreshAnimatedCanvases();
     Sfx.play("click");
   };

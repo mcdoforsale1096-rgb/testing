@@ -410,6 +410,8 @@ function handleWin() {
 
   const reward = 25 + (game.stage * 10) + (enemy.boss ? 60 : 0);
   game.barya += reward;
+  const gemReward = enemy.boss ? 15 : 2;
+  game.gems += gemReward;
   game.stage += 1;
   game.streak += 1;
   spiderState.currentHp = Math.max(1, battle.player.hp);
@@ -421,7 +423,7 @@ function handleWin() {
     <h2>${escapeHtml(I18n.t("winTitle"))}</h2>
     <p>${I18n.t("winBody", { name: escapeHtml(enemy.name) })}</p>
     <div class="note">
-      <strong>${escapeHtml(I18n.t("rewardLabel"))}</strong> +₱${reward}<br>
+      <strong>${escapeHtml(I18n.t("rewardLabel"))}</strong> +₱${reward} · ${escapeHtml(I18n.t("winGems", { amount: gemReward }))}<br>
       <strong>${escapeHtml(I18n.t("progressLabel"))}</strong> ${escapeHtml(I18n.t("winProgress", { stage: game.stage + 1, streak: game.streak }))}
     </div>
     <p style="margin-top: 12px;"><strong>${escapeHtml(I18n.t("chooseRewardPrompt"))}</strong></p>
@@ -509,7 +511,7 @@ function handleLoss() {
 }
 
 function getRewardChoices(count) {
-  return shuffleArray(Object.keys(CARDS)).slice(0, count);
+  return shuffleArray(Object.keys(CARDS).filter((id) => !CARDS[id].limited)).slice(0, count);
 }
 
 function claimRewardCard(cardId) {

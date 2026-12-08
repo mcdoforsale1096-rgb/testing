@@ -28,7 +28,7 @@ function createBattleState(playerSpider, playerState, deckCards, enemyData) {
     player: {
       hp: playerState.currentHp == null ? maxHp(playerSpider, playerState) : playerState.currentHp,
       maxHp: maxHp(playerSpider, playerState),
-      block: playerSpider.passive === "ceiling_survivor" ? 4 : 0,
+      block: playerSpider.passive === "royal_guard" ? 6 : playerSpider.passive === "ceiling_survivor" ? 4 : 0,
       energy: 0,
       maxEnergy: playerSpider.energy,
       atkBonus: attackBonus(playerSpider, playerState),
@@ -237,6 +237,11 @@ function playCard(battle, handIndex) {
       enemy.weak += 1;
       battle.events.push({ type: "weak" });
     }
+  }
+
+  if (stats.t === "D" && spider.passive === "royal_guard") {
+    player.block += 2;
+    battle.events.push({ type: "block", amount: 2 });
   }
 
   return true;

@@ -46,7 +46,12 @@ const SPRITE_MANIFEST = {
   hangin:   buildSpriteSet("hangin"),
   itim:     buildSpriteSet("itim"),
   kidlat:   buildSpriteSet("kidlat"),
-  reyna:    buildSpriteSet("reyna")
+  reyna:    buildSpriteSet("reyna"),
+  mysterybox: {
+    idle:  { dir: "sprites/mysterybox/idle",  frames: 3, loop: true,  fps: 4 },
+    shake: { dir: "sprites/mysterybox/shake", frames: 4, loop: true,  fps: 12 },
+    open:  { dir: "sprites/mysterybox/open",  frames: 4, loop: false, fps: 6 }
+  }
 };
 
 /* Per-state reference size (median frame dimensions from the source crops).

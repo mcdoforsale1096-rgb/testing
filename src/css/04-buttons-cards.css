@@ -264,6 +264,38 @@
   padding: 8px 6px;
 }
 
+/* ---------- Epic rarity + limited offers + mystery box ---------- */
+.card.epic {
+  border-color: #c77dff;
+  box-shadow: 0 0 0 2px rgba(199, 125, 255, 0.4), var(--shadow);
+}
+
+.rarity-epic {
+  background: linear-gradient(90deg, #c77dff, var(--gold));
+}
+
+.limited-panel {
+  border-color: var(--gold);
+}
+
+.offer-countdown {
+  color: var(--gold-2);
+  font-weight: 700;
+}
+
+.mystery-box-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.mystery-box-canvas {
+  flex: 0 0 128px;
+  max-width: 128px;
+  height: auto;
+}
+
 /* ---------- Baraha filter chips ---------- */
 .baraha-filters {
   margin-top: 10px;

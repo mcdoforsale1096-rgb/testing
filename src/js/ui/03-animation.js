@@ -111,7 +111,7 @@ function refreshAnimatedCanvases() {
     drawSpriteCanvas(arenaEnemyCanvas, {
       id: spider.id,
       color: spider.color,
-      anim: "telegraph",
+      anim: "idle",
       animTime: idleSec,
       width: 128,
       height: 96,

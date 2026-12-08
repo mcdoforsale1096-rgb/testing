@@ -126,6 +126,51 @@ const CARDS = {
     heal: 10,
     blk: 6,
     u: { heal: 14, blk: 9 }
+  },
+
+  // Limited-time epic cards (gems shop, weekly rotation)
+  reyna_decree: {
+    n: "Reyna's Decree",
+    t: "D",
+    c: 2,
+    blk: 10,
+    weak: 2,
+    rarity: "epic",
+    limited: true,
+    gemPrice: 40,
+    u: { blk: 13, weak: 3 }
+  },
+  golden_cocoon: {
+    n: "Golden Cocoon",
+    t: "H",
+    c: 2,
+    heal: 12,
+    blk: 8,
+    rarity: "epic",
+    limited: true,
+    gemPrice: 35,
+    u: { heal: 16, blk: 11 }
+  },
+  talon_dive: {
+    n: "Talon Dive",
+    t: "A",
+    c: 2,
+    dmg: 12,
+    rarity: "epic",
+    limited: true,
+    gemPrice: 40,
+    u: { dmg: 16 }
+  },
+  void_fang: {
+    n: "Void Fang",
+    t: "A",
+    c: 1,
+    dmg: 5,
+    poison: 5,
+    rarity: "epic",
+    limited: true,
+    gemPrice: 30,
+    u: { dmg: 7, poison: 7 }
   }
 };
 
@@ -235,6 +280,112 @@ function cardPrice(cardId) {
 }
 
 const UPGRADE_PRICE = 45;
+
+/* ---------- Limited-time offers & mystery box (gems) ---------- */
+const MYSTERY_BOX_PRICE = 10;
+const MYSTERY_PITY_MAX = 5;
+const LIMITED_CARD_PAIRS = [
+  ["reyna_decree", "golden_cocoon"],
+  ["talon_dive", "void_fang"]
+];
+
+function deckHasCard(gameState, cardId) {
+  return gameState.deck.some((card) => card.id === cardId);
+}
+
+function offerMonday(date) {
+  const d = new Date(date || Date.now());
+  const monday = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
+  monday.setHours(0, 0, 0, 0);
+  return monday;
+}
+
+function offerWeekIndex(date) {
+  return Math.floor(offerMonday(date).getTime() / (7 * 86400000));
+}
+
+function offerEndsAt(date) {
+  return new Date(offerMonday(date).getTime() + 7 * 86400000);
+}
+
+function isReynaOfferActive() {
+  return Math.abs(offerWeekIndex()) % 2 === 0;
+}
+
+function activeLimitedCardIds() {
+  return LIMITED_CARD_PAIRS[Math.abs(offerWeekIndex()) % LIMITED_CARD_PAIRS.length].slice();
+}
+
+function formatOfferCountdown(ms) {
+  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  if (days > 0) {
+    return `${days}d ${hours}h ${minutes}m`;
+  }
+  return `${hours}h ${minutes}m ${seconds}s`;
+}
+
+/* Rolls one mystery box: deducts gems, applies the reward, updates pity.
+ * Returns the outcome ({kind: "barya"|"gems"|"card"|"spider", ...}) or null
+ * when the player cannot afford a box. Odds are shown in-game. */
+function rollMysteryBox(gameState) {
+  if (!gameState || gameState.gems < MYSTERY_BOX_PRICE) {
+    return null;
+  }
+  gameState.gems -= MYSTERY_BOX_PRICE;
+
+  const reynaState = getSpiderState(gameState, "reyna");
+  const reynaOwned = !!(reynaState && reynaState.owned);
+  const reynaActive = isReynaOfferActive() && !reynaOwned;
+  const unownedEpics = activeLimitedCardIds().filter((id) => !deckHasCard(gameState, id));
+  const limitedCandidates = unownedEpics.map((id) => ({ kind: "card", cardId: id }));
+  if (reynaActive) {
+    limitedCandidates.push({ kind: "spider", spiderId: "reyna" });
+  }
+
+  let outcome = null;
+  if (gameState.mysteryPity >= MYSTERY_PITY_MAX - 1) {
+    outcome = limitedCandidates.length
+      ? { ...limitedCandidates[Math.floor(Math.random() * limitedCandidates.length)], epicTier: true, pityForced: true }
+      : { kind: "gems", amount: 20, epicTier: true, pityForced: true, duplicate: true };
+  } else {
+    const roll = Math.random() * 100;
+    if (roll < 50) {
+      outcome = { kind: "barya", amount: 80 };
+    } else if (roll < 82) {
+      outcome = { kind: "gems", amount: 5 };
+    } else if (roll < 94) {
+      outcome = unownedEpics.length
+        ? { kind: "card", cardId: unownedEpics[Math.floor(Math.random() * unownedEpics.length)], epicTier: true }
+        : { kind: "gems", amount: 15, epicTier: true, duplicate: true };
+    } else if (roll < 97) {
+      outcome = reynaActive
+        ? { kind: "spider", spiderId: "reyna", epicTier: true }
+        : { kind: "gems", amount: 10 };
+    } else {
+      outcome = { kind: "barya", amount: 200 };
+    }
+  }
+
+  if (outcome.kind === "barya") {
+    gameState.barya += outcome.amount;
+  } else if (outcome.kind === "gems") {
+    gameState.gems += outcome.amount;
+  } else if (outcome.kind === "card") {
+    gameState.deck.push({ id: outcome.cardId, up: 0 });
+  } else if (outcome.kind === "spider") {
+    const ownedState = getSpiderState(gameState, outcome.spiderId);
+    if (ownedState) {
+      ownedState.owned = true;
+    }
+  }
+
+  gameState.mysteryPity = outcome.epicTier ? 0 : Math.min(MYSTERY_PITY_MAX - 1, (gameState.mysteryPity || 0) + 1);
+  return outcome;
+}
 
 /* ---------- Enemies / intents ---------- */
 function attackIntent(value) {
@@ -400,6 +551,9 @@ const Save = {
       battleSpeed: 1,
       lastDailyClaim: "",
       keepScreenAwake: false,
+      gems: 0,
+      mysteryPity: 0,
+      legalAcceptedVersion: "",
       lang: "tl"
     };
   },
@@ -449,6 +603,9 @@ const Save = {
       battleSpeed: saved.battleSpeed === 2 ? 2 : 1,
       lastDailyClaim: typeof saved.lastDailyClaim === "string" ? saved.lastDailyClaim : "",
       keepScreenAwake: !!saved.keepScreenAwake,
+      gems: Number.isFinite(saved.gems) ? Math.max(0, Math.floor(saved.gems)) : 0,
+      mysteryPity: Number.isFinite(saved.mysteryPity) ? Math.min(4, Math.max(0, Math.floor(saved.mysteryPity))) : 0,
+      legalAcceptedVersion: typeof saved.legalAcceptedVersion === "string" ? saved.legalAcceptedVersion : "",
       mute: saved.sfxMute != null ? !!saved.sfxMute : !!saved.mute,
       lang: saved.lang === "en" ? "en" : "tl"
     };

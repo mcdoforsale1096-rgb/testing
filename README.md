@@ -30,6 +30,7 @@ scripts/server.js           Express static dev server (npm start)
 scripts/build-www.js        Builds the Capacitor www/ bundle (npm run build:www)
 scripts/check.js            Syntax-checks every JS file under src/ and scripts/ (npm run build)
 scripts/generate-spider-sprites.js  Recolors bahay frames into other spider sets
+scripts/generate-mystery-box.py    Draws mystery-box sprite frames (idle/shake/open) into sprites/mysterybox/
 archive/raw-ai-images/      Unused source/AI-generated images, kept out of the game bundle
 ```
 
@@ -79,13 +80,16 @@ Defeat the enemy spider by reducing its HP to 0 before yours runs out.
 - **Draw/Discard:** Draw 5 cards per turn. When draw pile is empty, discard pile is reshuffled.
 - **Playing cards:** Tap a hand card to select it (gold outline), then tap **Play Card** — cards no longer fire on a single accidental tap. The ▶ **1×/2×** battle-topbar button (or Settings) scales battle animation/timer speed; your choice is saved.
 - **Refresh hand:** Once per turn for 1⚡ (🔄 Refresh button, disabled when used or at 0⚡), discard your hand and redraw the same number of cards. Energy is shown as segment pips, draw/discard counts are chips, and tapping the Discard chip lists the cards in your discard pile.
-- **Daily bonus:** The first session of each day offers **+₱50 Barya** after the title screen.
+- **Daily bonus:** The first session of each day offers **+₱50 Barya and 5 Gems** after the title screen. Labang wins also grant Gems (+2, boss wins +15).
+- **Limited offers (weekly):** Gems buy rotating limited items — **Reyna ng Tingting** as a playable spider (60💎, even weeks, Royal Guard passive) and pairs of **epic cards** (30–40💎, alternating weekly). Countdowns show in Kahon/Baraha; purchases are permanent, off-week items can't be bought.
+- **Mystery Box:** 10💎 in the Baraha limited panel — animated box (generated pixel frames in `sprites/mysterybox/`, see `scripts/generate-mystery-box.py`) opens to weighted rewards (Barya/Gems/epic card/Reyna jackpot on her weeks) with a 5-box pity guarantee; odds are shown in-game and duplicates convert to Gems.
 - **Settings (⚙️):** Music, sound effects, vibration (haptics on hits/wins), battle effects, battle speed, language, fullscreen, keep-screen-awake, and save reset in one modal. The top bar is intentionally minimal (Barya · Stage/Streak · ⚙️ · ❓) and hides during battle so the fight scene gets the space; mute toggles and volume sliders live in Settings.
 - **Battle effects:** Passive auras (Kuryente electricity, Tinik thorns while thorns are active, Ekis cobweb on weakened enemies, Bahay start-block webbing), card projectiles (slash, venom for Venom Fang, silk strand for Silk Slam, web for Weak, thorn reflect), Talon's ambush slash, and heal sparkles — all drawn over the existing sprites with no extra art assets; toggleable in Settings.
 - **Chapter progress:** The Chapter Home shows your stage, current map segment (Bakuran 1–3 / Poste 4–6 / Talahiban 7+), and boss countdown (boss every 5th stage), with a ⚠️ Boss Battle banner when the next enemy is Reyna ng Tingting.
 - **Win (Labang):** Gain Barya + card reward, advance stage/streak.
 - **Loss (Labang):** Return to Stage 1, streak resets, HP restored, +₱10 consolation.
-- **Arena/Sparring:** Free fight against another spider in an arena you pick with the ◀ ▶ arrows (Bakuran / Poste ng Kuryente / Talahiban-Bukid; your choice is remembered). **No stage/streak loss** (win +₱15, lose +₱5, HP restored).
+- **Arena/Sparring:** Free fight against another spider in an arena you pick with the ◀ ▶ arrows (Bakuran / Poste ng Kuryente / Talahiban-Bukid; your choice is remembered). Opponent spider also cycles with ◀ ▶ arrows. **No stage/streak loss** (win +₱15, lose +₱5, HP restored).
+- **Reading the battle:** Tap the enemy Intent badge for an explanation; at ≤25% HP a pulsing red vignette joins the heartbeat warning.
 - **Retreat:** Leaving a main Labang battle counts as a loss (with confirmation). Leaving Arena has no penalty.
 
 ## Playable spiders (5)

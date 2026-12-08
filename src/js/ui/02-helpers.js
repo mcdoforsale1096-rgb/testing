@@ -28,8 +28,12 @@ function currentSpiderState() {
   return getSpiderState(game, game.equipped);
 }
 
+function getArenaOpponentPool() {
+  return SPIDERS.filter((spider) => spider.id !== game.equipped);
+}
+
 function ensureArenaOpponent() {
-  const pool = SPIDERS.filter((spider) => spider.id !== game.equipped);
+  const pool = getArenaOpponentPool();
   if (!pool.some((spider) => spider.id === arenaOpponentId)) {
     arenaOpponentId = pool[0].id;
   }
@@ -61,6 +65,27 @@ function todayKey() {
 
 function isDailyBonusAvailable() {
   return game.lastDailyClaim !== todayKey();
+}
+
+function startOfferCountdown() {
+  if (offerTimer) {
+    clearInterval(offerTimer);
+  }
+  const tick = () => {
+    const text = formatOfferCountdown(offerEndsAt().getTime() - Date.now());
+    document.querySelectorAll(".offer-countdown").forEach((el) => {
+      el.textContent = text;
+    });
+  };
+  tick();
+  offerTimer = setInterval(tick, 1000);
+}
+
+function stopOfferCountdown() {
+  if (offerTimer) {
+    clearInterval(offerTimer);
+    offerTimer = null;
+  }
 }
 
 function toggleLanguage(nextLang) {

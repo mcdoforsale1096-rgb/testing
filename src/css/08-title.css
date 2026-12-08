@@ -69,11 +69,24 @@
 
 .title-play-btn {
   width: 100%;
-  min-height: 60px;
-  font-size: 22px;
+  min-height: 68px;
+  font-size: 24px;
   letter-spacing: 2px;
   margin-top: 4px;
   animation: labang-pulse 2.2s ease-in-out infinite;
+}
+
+.title-actions-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.title-action-btn {
+  flex: 1;
+  min-height: 48px;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .title-lang-row {
@@ -87,6 +100,11 @@
 .title-lang-btn {
   padding: 6px 12px;
   font-size: 11px;
+}
+
+.title-version {
+  margin-top: 10px;
+  opacity: 0.75;
 }
 
 @media (prefers-reduced-motion: reduce) {

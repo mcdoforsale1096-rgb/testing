@@ -4,12 +4,27 @@
 #modal {
   position: absolute;
   inset: 0;
-  z-index: 20;
+  z-index: 35;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 18px;
   background: rgba(10, 8, 6, 0.74);
+}
+
+#legal-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(10, 8, 6, 0.88);
+}
+
+#legal-gate[hidden] {
+  display: none;
 }
 
 .modal-card {
@@ -128,4 +143,45 @@
   text-align: right;
   font-weight: 700;
   color: var(--gold-2);
+}
+
+/* ---------- Mystery box opening ---------- */
+.mystery-box-wrap {
+  text-align: center;
+}
+
+.mystery-box-wrap canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.mystery-reward-card {
+  max-width: 180px;
+  margin: 0 auto;
+}
+
+.mystery-reward-text {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold-2);
+}
+
+/* ---------- Credits list ---------- */
+.credits-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+}
+
+.credits-row span {
+  color: var(--muted);
+}
+
+.credits-thanks {
+  margin-top: 12px;
+  text-align: center;
 }

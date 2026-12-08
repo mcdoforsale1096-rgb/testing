@@ -76,5 +76,21 @@ const SPIDERS = [
     passiveLabel: "Ambush Leap",
     passiveDesc: "The first Attack card played each turn deals +4 bonus damage.",
     spriteSet: "talon"
+  },
+  {
+    id: "reyna",
+    name: "Reyna ng Tingting",
+    englishName: "Queen of the Tingting",
+    hp: 62,
+    atk: 2,
+    energy: 3,
+    cost: 350,
+    color: "#7a144b",
+    passive: "royal_guard",
+    passiveLabel: "Royal Guard",
+    passiveDesc: "Start battles with 6 Block, and gain +2 Block whenever you play a Defend card.",
+    spriteSet: "reyna",
+    limited: true,
+    gemPrice: 60
   }
 ];

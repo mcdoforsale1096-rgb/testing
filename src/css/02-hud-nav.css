@@ -36,6 +36,10 @@
   color: var(--gold-2);
 }
 
+.hud-pill-gems {
+  flex: 0 0 auto;
+}
+
 .hud-actions {
   display: flex;
   gap: 6px;

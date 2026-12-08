@@ -45,6 +45,7 @@ function startMainBattle() {
   const enemy = makeEnemy(game.stage);
 
   battle = createBattleState(spider, spiderState, game.deck, enemy);
+  stopOfferCountdown();
   selectedCardIndex = null;
   Sfx.play("card");
   Sfx.duckMusic(true);
@@ -68,6 +69,7 @@ function startArenaBattle() {
   const enemy = makeSpiderEnemy(arenaOpponentId, Math.floor(game.stage / 2));
 
   battle = createBattleState(spider, spiderState, game.deck, enemy);
+  stopOfferCountdown();
   selectedCardIndex = null;
   Sfx.play("card");
   Sfx.duckMusic(true);
@@ -240,6 +242,8 @@ function renderBattle() {
       </div>
     </div>
 
+    ${!battle.over && player.hp > 0 && player.hp <= Math.ceil(player.maxHp * 0.25) && game.battleFxEnabled !== false ? `<div class="battle-lowhp-vignette" aria-hidden="true"></div>` : ""}
+
     <div class="status-row" id="battle-status-row">
       ${renderBattleStatuses()}
     </div>
@@ -322,7 +326,11 @@ function updateBattleDomPreservingStage(overrides) {
 
   const handEl = $("#battle-hand");
   if (handEl) {
+    const savedScrollLeft = handEl.scrollLeft || 0;
     handEl.innerHTML = renderBattleHand();
+    if (savedScrollLeft) {
+      handEl.scrollLeft = savedScrollLeft;
+    }
     bindHandButtons();
   }
 
@@ -410,6 +418,26 @@ function bindBattleEvents() {
       Sfx.unlock();
       Sfx.play("click");
       showHowToPlay(true);
+    };
+  }
+
+  const intentEl = $("#enemy-intent");
+  if (intentEl) {
+    intentEl.style.cursor = "pointer";
+    intentEl.onclick = () => {
+      Sfx.unlock();
+      Sfx.play("click");
+      showModal(`
+        <h2>${escapeHtml(I18n.t("intentDetailTitle"))}</h2>
+        <p>${escapeHtml(I18n.t("intentDetailBody"))}</p>
+        <div class="modal-actions">
+          <button class="primary" id="intent-detail-close">${escapeHtml(I18n.t("btnGotIt"))}</button>
+        </div>
+      `);
+      $("#intent-detail-close").onclick = () => {
+        Sfx.play("click");
+        hideModal();
+      };
     };
   }
 

@@ -54,6 +54,12 @@ select {
   color: inherit;
 }
 
+/* Prevent double-tap zoom everywhere (taps land on inner elements too);
+   manipulation still allows pan scrolling, incl. the horizontal hand. */
+* {
+  touch-action: manipulation;
+}
+
 button {
   border: 3px solid var(--line-dark);
   border-radius: 6px;

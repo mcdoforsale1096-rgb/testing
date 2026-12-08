@@ -216,14 +216,14 @@ function bindMenuEvents() {
     };
   }
 
-  const arenaSelect = $("#arena-opponent");
-  if (arenaSelect) {
-    arenaSelect.onchange = (event) => {
-      arenaOpponentId = event.target.value;
-      Sfx.play("click");
-      renderView();
-      refreshAnimatedCanvases();
-    };
+  const arenaOppPrevButton = $("#arena-opp-prev");
+  if (arenaOppPrevButton) {
+    arenaOppPrevButton.onclick = () => cycleArenaOpponent(-1);
+  }
+
+  const arenaOppNextButton = $("#arena-opp-next");
+  if (arenaOppNextButton) {
+    arenaOppNextButton.onclick = () => cycleArenaOpponent(1);
   }
 
   const arenaPrevButton = $("#arena-prev");
@@ -298,6 +298,22 @@ function cycleArena(dir) {
   refreshAnimatedCanvases();
 }
 
+function cycleArenaOpponent(dir) {
+  const pool = getArenaOpponentPool();
+  if (!pool.length) {
+    return;
+  }
+  let index = pool.findIndex((s) => s.id === arenaOpponentId);
+  if (index < 0) {
+    index = 0;
+  }
+  arenaOpponentId = pool[(index + dir + pool.length) % pool.length].id;
+  Sfx.unlock();
+  Sfx.play("click");
+  renderView();
+  refreshAnimatedCanvases();
+}
+
 function renderArenaCard() {
   ensureArenaOpponent();
 
@@ -307,13 +323,6 @@ function renderArenaCard() {
   const playerHp = playerState.currentHp == null ? playerMax : playerState.currentHp;
   const opponent = getSpider(arenaOpponentId);
   const opponentPreview = makeSpiderEnemy(arenaOpponentId, Math.floor(game.stage / 2));
-  const options = SPIDERS
-    .filter((spider) => spider.id !== game.equipped)
-    .map((spider) => {
-      const selected = spider.id === arenaOpponentId ? "selected" : "";
-      return `<option value="${spider.id}" ${selected}>${escapeHtml(spider.name)}</option>`;
-    })
-    .join("");
   const currentMap = (Sprites.ALL_MAPS || []).find((m) => m.key === arenaMapKey) || { key: arenaMapKey, name: arenaMapKey };
   const arenaPlatformImg = Sprites.platformForMap(arenaMapKey);
 
@@ -344,8 +353,12 @@ function renderArenaCard() {
         </div>
       </div>
 
-      <label class="muted small" for="arena-opponent" style="display:block; margin-top: 10px; margin-bottom: 6px;">${escapeHtml(I18n.t("arenaChooseOpponent"))}</label>
-      <select id="arena-opponent">${options}</select>
+      <div class="muted small" style="margin-top: 10px; margin-bottom: 6px;">${escapeHtml(I18n.t("arenaChooseOpponent"))}</div>
+      <div class="arena-picker-row">
+        <button type="button" class="arena-arrow" id="arena-opp-prev" aria-label="${escapeHtml(I18n.t("arenaOppPrevLabel"))}">◀</button>
+        <div class="arena-current"><span aria-hidden="true">🕷️</span><span>${escapeHtml(opponent.name)}</span></div>
+        <button type="button" class="arena-arrow" id="arena-opp-next" aria-label="${escapeHtml(I18n.t("arenaOppNextLabel"))}">▶</button>
+      </div>
 
       <div class="muted small" style="margin-top: 10px; margin-bottom: 6px;">${escapeHtml(I18n.t("arenaChooseMap"))}</div>
       <div class="arena-picker-row">

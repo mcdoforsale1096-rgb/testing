@@ -15,6 +15,7 @@ let selectedCardIndex = null;
 let barahaFilter = "all";
 let barahaSortCost = false;
 let dailyBonusPending = false;
+let offerTimer = null;
 let titleScreenVisible = true;
 
 /* Time-driven animation loop (requestAnimationFrame) */

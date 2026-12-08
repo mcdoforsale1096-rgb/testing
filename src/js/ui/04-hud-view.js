@@ -6,6 +6,7 @@
 function renderHud() {
   $("#hud").innerHTML = [
     `<div class="hud-pill" title="${escapeHtml(I18n.t("hudBaryaTitle"))}"><strong>₱</strong> ${game.barya}</div>`,
+    `<div class="hud-pill hud-pill-gems" title="${escapeHtml(I18n.t("gemsLabel"))}">💎 ${game.gems || 0}</div>`,
     `<div class="hud-pill" title="${escapeHtml(I18n.t("hudStageTitle"))}">${I18n.t("hudStagePrefix")}${game.stage + 1} <span class="muted">|</span> 🔥${game.streak}</div>`,
     `<div class="hud-actions">`,
     `  <button class="icon-btn ghost" id="btn-settings" aria-label="${escapeHtml(I18n.t("hudSettingsLabel"))}">⚙️</button>`,
@@ -53,6 +54,7 @@ function renderNav() {
 }
 
 function goToTab(tabId) {
+  stopOfferCountdown();
   activeTab = tabId;
   if (tabId === "kahon") {
     Sfx.play("door");
