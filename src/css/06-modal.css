@@ -1,0 +1,131 @@
+/* 06-modal.css — Modal, utility. Split from styles.css; loaded in filename order. */
+
+/* ---------- Modal ---------- */
+#modal {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(10, 8, 6, 0.74);
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 392px;
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  padding: 16px;
+  background: linear-gradient(180deg, #352c1f, #241f17);
+  border: 3px solid #110e0a;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 0 0 2px #6a5838,
+    0 8px 0 rgba(0, 0, 0, 0.3);
+}
+
+.modal-card h2,
+.modal-card h3 {
+  margin: 0 0 10px;
+  color: var(--gold-2);
+  line-height: 1.2;
+}
+
+.modal-card p {
+  margin: 0 0 10px;
+  color: #eadfca;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.modal-card ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: #eadfca;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.modal-card li {
+  margin-bottom: 8px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.modal-actions > * {
+  flex: 1;
+}
+
+.reward-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.reward-cards .card {
+  cursor: pointer;
+}
+
+.kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px dashed #5a4a32;
+  font-size: 11px;
+  color: #eadfca;
+}
+
+.kv:last-child {
+  border-bottom: 0;
+}
+
+/* ---------- Utility ---------- */
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 360px) {
+  .battle-sprite,
+  .battle-sprite canvas {
+    width: 104px;
+    flex-basis: 104px;
+  }
+
+  .hand-card {
+    flex-basis: 104px;
+  }
+
+  .big-action {
+    font-size: 18px;
+  }
+}
+
+/* ---------- Settings volume sliders ---------- */
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.slider-row input[type="range"] {
+  flex: 1;
+  min-height: 44px;
+  accent-color: var(--gold);
+}
+
+.slider-value {
+  min-width: 44px;
+  text-align: right;
+  font-weight: 700;
+  color: var(--gold-2);
+}

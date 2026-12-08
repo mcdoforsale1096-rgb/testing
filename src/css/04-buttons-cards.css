@@ -1,0 +1,283 @@
+/* 04-buttons-cards.css — Buttons/layout helpers, cards. Split from styles.css; loaded in filename order. */
+
+/* ---------- Buttons / layout helpers ---------- */
+.action-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.action-row > * {
+  flex: 1;
+}
+
+.big-action {
+  width: 100%;
+  min-height: 58px;
+  font-size: 20px;
+  letter-spacing: 1px;
+  margin-top: 10px;
+}
+
+.sub-action {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.note {
+  margin-top: 10px;
+  padding: 10px;
+  background: #18140f;
+  border: 2px solid #5a4a32;
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ---------- Cards ---------- */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 400px) {
+  .cards-grid.three-col {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 152px;
+  padding: 8px 8px 8px;
+  background:
+    linear-gradient(180deg, rgba(19, 36, 46, 0.94) 0%, rgba(21, 31, 39, 0.98) 100%);
+  color: #f6ecd4;
+  border: 4px solid #e6d6bc;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 3px #19181a,
+    inset 0 0 0 5px #38444e,
+    0 4px 0 rgba(0, 0, 0, 0.4);
+  text-shadow: none;
+}
+
+.card.attack {
+  box-shadow:
+    inset 0 0 0 3px #19181a,
+    inset 0 0 0 5px #9b3d38,
+    0 4px 0 rgba(0, 0, 0, 0.4);
+}
+
+.card.defend {
+  box-shadow:
+    inset 0 0 0 3px #19181a,
+    inset 0 0 0 5px #3b6ea1,
+    0 4px 0 rgba(0, 0, 0, 0.4);
+}
+
+.card.utility {
+  box-shadow:
+    inset 0 0 0 3px #19181a,
+    inset 0 0 0 5px #448555,
+    0 4px 0 rgba(0, 0, 0, 0.4);
+}
+
+.card.upgraded {
+  border-color: #ffd86d;
+  box-shadow:
+    inset 0 0 0 3px #19181a,
+    inset 0 0 0 5px #efad1f,
+    0 0 10px rgba(255, 212, 106, 0.32),
+    0 4px 0 rgba(0, 0, 0, 0.4);
+}
+
+.card.disabled {
+  opacity: 0.68;
+  filter: saturate(0.55) brightness(0.8);
+}
+
+.card-cost {
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(#ffd86d, #efad1f);
+  color: #241600;
+  border: 2px solid #19181a;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    2px 2px 0 rgba(0, 0, 0, 0.45);
+  z-index: 2;
+}
+
+.card-rarity {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid #19181a;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+  z-index: 2;
+}
+
+.rarity-common { background: #b5a992; }
+.rarity-uncommon { background: #64b5f6; }
+.rarity-rare { background: #d9a2ff; }
+
+.card-art {
+  position: relative;
+  height: 44px;
+  margin: 2px 0 6px;
+  border-radius: 3px;
+  border: 2px solid #19181a;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(14, 24, 30, 0.14), rgba(14, 24, 30, 0.34)),
+    url("../../assets/cards/card-design.jpeg") center 34% / 168% auto no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.card.attack .card-art {
+  background:
+    linear-gradient(180deg, rgba(160, 48, 42, 0.25), rgba(20, 14, 18, 0.38)),
+    url("../../assets/cards/card-design.jpeg") center 34% / 168% auto no-repeat;
+}
+
+.card.defend .card-art {
+  background:
+    linear-gradient(180deg, rgba(46, 108, 168, 0.22), rgba(14, 22, 34, 0.36)),
+    url("../../assets/cards/card-design.jpeg") center 34% / 168% auto no-repeat;
+}
+
+.card.utility .card-art {
+  background:
+    linear-gradient(180deg, rgba(58, 138, 84, 0.22), rgba(14, 26, 22, 0.36)),
+    url("../../assets/cards/card-design.jpeg") center 34% / 168% auto no-repeat;
+}
+
+.card-art::after {
+  content: attr(data-emblem);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.65), 0 0 8px rgba(0, 0, 0, 0.55);
+}
+
+.card-desc .num {
+  color: #ffd46a;
+  font-weight: 700;
+}
+
+.card-desc .kw {
+  color: #8fd3ff;
+  font-weight: 700;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+.card-type {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0 0 4px 0;
+  padding: 2px 6px;
+  background: #2e333c;
+  border: 1px solid #525965;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #e6d6bc;
+  text-transform: uppercase;
+}
+
+.card.attack .card-type {
+  background: #532320;
+  border-color: #a84842;
+  color: #ffd0ca;
+}
+
+.card.defend .card-type {
+  background: #1f3954;
+  border-color: #548cc4;
+  color: #cde8ff;
+}
+
+.card.utility .card-type {
+  background: #20452b;
+  border-color: #56a36b;
+  color: #cff6c9;
+}
+
+.card-name {
+  margin: 0 0 5px;
+  padding: 3px 6px;
+  background: #2b2f38;
+  border: 1px solid #14161a;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #fff2cf;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.55);
+}
+
+.card-desc {
+  flex: 1;
+  margin: 0;
+  padding: 6px;
+  background: #1a2128;
+  border: 2px solid #2e3640;
+  border-radius: 3px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #efe3c8;
+}
+
+.card-footer {
+  margin-top: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffd46a;
+  text-align: center;
+}
+
+.deck-card-wrap button {
+  width: 100%;
+  margin-top: 6px;
+  font-size: 11px;
+  padding: 8px 6px;
+}
+
+/* ---------- Baraha filter chips ---------- */
+.baraha-filters {
+  margin-top: 10px;
+}
+
+.filter-chip {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.filter-chip.active {
+  background: var(--gold);
+  border-color: var(--gold-2);
+  color: #1a140d;
+  font-weight: 700;
+}
+

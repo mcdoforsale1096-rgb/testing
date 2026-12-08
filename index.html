@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1a1610">
+  <title>Gagamba: Tingting Clash</title>
+  <!-- CSS split by section; load order = original cascade order. -->
+  <link rel="stylesheet" href="src/css/01-base.css">
+  <link rel="stylesheet" href="src/css/02-hud-nav.css">
+  <link rel="stylesheet" href="src/css/03-panels-visuals.css">
+  <link rel="stylesheet" href="src/css/04-buttons-cards.css">
+  <link rel="stylesheet" href="src/css/05-battle.css">
+  <link rel="stylesheet" href="src/css/06-modal.css">
+  <link rel="stylesheet" href="src/css/07-menu.css">
+  <link rel="stylesheet" href="src/css/08-title.css">
+</head>
+<body>
+  <div id="app">
+    <header id="hud"></header>
+
+    <main id="view"></main>
+
+    <nav id="nav" aria-label="Main navigation"></nav>
+
+    <div id="battle" hidden></div>
+
+    <div id="modal" hidden></div>
+
+    <div id="title-screen"></div>
+  </div>
+
+  <!-- Load order matters: these scripts share globals. Do not reorder. -->
+  <script src="src/js/spiders.js"></script>
+  <script src="src/js/i18n.js"></script>
+  <script src="src/js/spriteManifest.js"></script>
+  <script src="src/js/sprites.js"></script>
+<script src="src/js/data.js"></script>
+  <script src="src/js/audio.js"></script>
+  <script src="src/js/combat.js"></script>
+  <!-- UI fragments (split from ui.js): shared scope, load in this order. -->
+  <script src="src/js/ui/01-state.js"></script>
+  <script src="src/js/ui/02-helpers.js"></script>
+  <script src="src/js/ui/03-animation.js"></script>
+  <script src="src/js/ui/04-hud-view.js"></script>
+  <script src="src/js/ui/05-menu.js"></script>
+  <script src="src/js/ui/06-kahon.js"></script>
+  <script src="src/js/ui/07-baraha.js"></script>
+  <script src="src/js/ui/08-battle-render.js"></script>
+  <script src="src/js/ui/09-battle-actions.js"></script>
+  <script src="src/js/ui/10-modals.js"></script>
+  <script src="src/js/ui/11-title-init.js"></script>
+</body>
+</html>

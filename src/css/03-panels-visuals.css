@@ -1,0 +1,288 @@
+/* 03-panels-visuals.css — Shared panels, arena preview, spider visuals, stats/bars. Split from styles.css; loaded in filename order. */
+
+/* ---------- Shared panels ---------- */
+.panel {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 3px solid var(--line-dark);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow:
+    inset 0 0 0 2px #5a4a32,
+    0 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.panel-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--gold-2);
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.panel-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.section-label {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 5px 8px;
+  background: #1a1610;
+  border: 2px solid #6a5838;
+  border-radius: 4px;
+  color: var(--gold-2);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.small {
+  font-size: 11px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.row > * {
+  flex: 1;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- Map / arena preview ---------- */
+.map-frame {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #110e0a;
+  border-radius: 6px;
+  background: #33281d;
+  box-shadow: inset 0 0 0 2px #6a5838;
+}
+
+.map-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.map-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px;
+  background: #1a1610;
+  border: 2px solid #5a4a32;
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.map-caption strong {
+  color: var(--gold-2);
+}
+
+/* ---------- Spider/stage visuals ---------- */
+.sprite-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 120px;
+  padding: 8px 0 0;
+}
+
+.sprite-wrap canvas {
+  width: 128px;
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.2));
+}
+
+.sprite-wrap.small canvas {
+  width: 96px;
+}
+
+.sprite-wrap.tiny canvas {
+  width: 72px;
+}
+
+.platform-stick {
+  height: 16px;
+  margin: 0 8px;
+  border: 3px solid #2a1f12;
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg, #b3c86f 0%, #7e9640 45%, #5a6f2a 100%);
+  box-shadow: 0 4px 0 #3a4a1c;
+  position: relative;
+}
+
+.platform-stick::before,
+.platform-stick::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  width: 10px;
+  height: 6px;
+  background: rgba(55, 72, 20, 0.45);
+}
+
+.platform-stick::before {
+  left: 18%;
+}
+
+.platform-stick::after {
+  right: 18%;
+}
+
+.matchbox {
+  margin-top: 10px;
+  padding: 10px;
+  background: #7a4a2f;
+  border: 3px solid #2a1a12;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 2px #c78a5a,
+    0 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.matchbox-label {
+  display: inline-block;
+  padding: 4px 8px;
+  margin-bottom: 6px;
+  background: #f0ddb0;
+  color: #3a2414;
+  border: 2px solid #6a4a2a;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ---------- Stats / bars ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.stat-box {
+  padding: 8px 4px;
+  background: #18140f;
+  border: 2px solid #5a4a32;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.stat-box .label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.stat-box .value {
+  display: block;
+  color: var(--gold-2);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hp-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.hp-row .hp-text {
+  min-width: 72px;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.bar {
+  flex: 1;
+  height: 18px;
+  background: #120f0b;
+  border: 3px solid #110e0a;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px #4a3f2c;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(180deg, #ff8d80, #d8574f);
+  transition: width 0.2s ease;
+}
+
+.bar-fill.hp {
+  background: linear-gradient(180deg, #9be06a, #5ea84f);
+}
+
+.bar-fill.enemy {
+  background: linear-gradient(180deg, #ff8d80, #d8574f);
+}
+
+.bar-fill.block {
+  background: linear-gradient(180deg, #8fd3ff, #5a95d8);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  background: #18140f;
+  border: 2px solid #5a4a32;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #efe1c2;
+}
+
+.chip.good {
+  border-color: #5f8a56;
+  color: #c9f0b8;
+}
+
+.chip.warn {
+  border-color: #9a7a32;
+  color: #ffe08a;
+}
+
+.chip.bad {
+  border-color: #9a4e48;
+  color: #ffb8b1;
+}
